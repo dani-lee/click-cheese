@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Click Cheese 🧀</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ STEP 1: 촬영 ══ -->
+<div class="page active" id="page-shoot">
+  <div class="top-bar">
+    <div class="logo">Click Cheese <span>🧀</span></div>
+    <div class="step-indicator">
+      <div class="step-dot active" id="dot1"></div>
+      <div class="step-dot" id="dot2"></div>
+      <div class="step-dot" id="dot3"></div>
+    </div>
+  </div>
+
+  <div class="shoot-body">
+    <div class="viewfinder" id="viewfinder">
+      <video id="video" autoplay playsinline muted></video>
+      <div class="vf-overlay">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+        <div class="shot-badge" id="shotBadge">1 / 6</div>
+      </div>
+      <div class="cd-wrap"><div class="cd-num" id="cdNum"></div></div>
+      <div class="flash-el" id="flashEl"></div>
+      <div class="no-cam" id="noCam">
+        <div class="icon">📷</div>
+        <div>버튼을 눌러 카메라를 시작하세요</div>
+      </div>
+    </div>
+
+    <div class="thumb-row" id="thumbRow">
+      <div class="thumb" id="th0">1</div>
+      <div class="thumb" id="th1">2</div>
+      <div class="thumb" id="th2">3</div>
+      <div class="thumb" id="th3">4</div>
+      <div class="thumb" id="th4">5</div>
+      <div class="thumb" id="th5">6</div>
+    </div>
+
+    <div class="shoot-status" id="shootStatus">버튼을 눌러 5초 후 6장 연속 촬영을 시작해요 📸</div>
+
+    <button class="btn-primary" id="shootBtn">📸 촬영 시작</button>
+    <button class="btn-ghost" id="restartBtn" style="display:none;">🔄 다시 찍기</button>
+  </div>
+</div>
+
+<!-- ══ STEP 2: 4장 선택 ══ -->
+<div class="page" id="page-select">
+  <div class="top-bar">
+    <div class="logo">Click Cheese <span>🧀</span></div>
+    <div class="step-indicator">
+      <div class="step-dot done"></div>
+      <div class="step-dot active"></div>
+      <div class="step-dot"></div>
+    </div>
+  </div>
+
+  <div class="select-body">
+    <div class="select-hint">마음에 드는 <strong>4장</strong>을 골라주세요!</div>
+    <div class="select-grid" id="selectGrid"></div>
+    <button class="btn-primary" id="confirmBtn" disabled>✨ 이 4장으로 완성하기</button>
+    <button class="btn-ghost" id="backToShootBtn">← 다시 촬영하기</button>
+  </div>
+</div>
+
+<!-- ══ STEP 3: 프레임 + 저장 ══ -->
+<div class="page" id="page-result">
+  <div class="top-bar">
+    <div class="logo">Click Cheese <span>🧀</span></div>
+    <div class="step-indicator">
+      <div class="step-dot done"></div>
+      <div class="step-dot done"></div>
+      <div class="step-dot active"></div>
+    </div>
+  </div>
+
+  <div class="result-body">
+    <div class="result-layout">
+      <div class="frame-panel">
+        <div class="panel-label">프레임 색상</div>
+        <div class="frame-opts" id="frameOpts">
+          <div class="frame-opt active" data-frame="white"    style="background:#fff;">화이트</div>
+          <div class="frame-opt"        data-frame="cream"    style="background:#fdf6f0;">크림</div>
+          <div class="frame-opt"        data-frame="pink"     style="background:#fde8ef;">핑크</div>
+          <div class="frame-opt"        data-frame="black"    style="background:#1a1a1a; color:#aaa;">블랙</div>
+          <div class="frame-opt"        data-frame="lavender" style="background:#ede8f5;">라벤더</div>
+          <div class="frame-opt"        data-frame="mint"     style="background:#e4f5f0;">민트</div>
+          <div class="frame-opt"        data-frame="butter"   style="background:#fdf5d8;">버터</div>
+        </div>
+
+        <div class="panel-label" style="margin-top:8px;">미리보기</div>
+        <div class="photo-strip" id="photoStrip">
+          <div class="strip-grid">
+            <div class="strip-cell" id="rc0"></div>
+            <div class="strip-cell" id="rc1"></div>
+            <div class="strip-cell" id="rc2"></div>
+            <div class="strip-cell" id="rc3"></div>
+          </div>
+          <div class="strip-logo">Click Cheese</div>
+          <div class="strip-date" id="stripDate"></div>
+        </div>
+      </div>
+
+      <div class="preview-panel">
+        <div class="panel-label" style="align-self:flex-start;">안내</div>
+        <div style="font-size:13px; color:var(--muted); line-height:1.7;">
+          저장 버튼을 누르면<br>
+          네컷 사진이 <strong style="color:var(--rose);">JPG 파일</strong>로<br>
+          다운로드돼요 🎉<br><br>
+          프레임 색상을 먼저<br>골라보세요!
+        </div>
+        <button class="save-btn" id="saveBtn">💾 저장하기</button>
+        <button class="btn-ghost" id="backToSelectBtn">← 사진 다시 고르기</button>
+        <button class="btn-ghost" id="startOverBtn">🔄 처음부터</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script src="app.js"></script>
+</body>
+</html>
